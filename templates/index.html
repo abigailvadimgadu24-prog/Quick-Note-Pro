@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Note Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>📝 Quick Note Pro</h1>
+    <p class="subtitle">Smart, clean, and professional note manager</p>
+
+    <form action="/add" method="POST">
+        <textarea name="note" placeholder="Write your note here..." required></textarea>
+        <button type="submit">Save Note</button>
+    </form>
+
+    <div class="notes">
+        {% for note in notes %}
+        <div class="card">
+            <p>{{ note[1] }}</p>
+            <a href="/delete/{{ note[0] }}">Delete</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>
